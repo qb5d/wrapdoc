@@ -1,0 +1,9 @@
+[project]
+name = "wrapdoc"
+version = "0.1.0"
+description = "Wrap paragraphs to a target width while keeping code blocks intact."
+authors = [{ name = "qb5d" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+wrapdoc = "wrapdoc.cli:main"
