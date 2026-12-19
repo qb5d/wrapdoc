@@ -56,3 +56,15 @@ class CliTest(unittest.TestCase):
             path.write_text('short line\n', encoding='utf-8')
             code = main([str(path), '--db', str(Path(tmp) / 'runs.sqlite3'), '--check'])
             self.assertEqual(code, 0)
+
+    def test_check_flags_changed_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'notes.md'
+            path.write_text('word ' * 40 + '\n', encoding='utf-8')
+            code = main([
+                str(path),
+                '--width', '40',
+                '--db', str(Path(tmp) / 'runs.sqlite3'),
+                '--check',
+            ])
+            self.assertEqual(code, 1)
